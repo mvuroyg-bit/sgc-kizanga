@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>SGC - SÃO JOSÉ KIZANGA</title>
+<meta name="claude:search" content="Sistema de Gestão da Catequese da paróquia São José Kizanga. Login com perfis, centros, turmas, catequistas, catequizandos, presenças, resultados e relatórios. Painel administrativo com menu lateral.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f3ee;--card:#fff;--tx:#1f2430;--mu:#6b7280;--ac:#7a4fa3;--ac2:#e9defa;--bd:#e3dfd6;--er:#c53030;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16141b;--card:#201d29;--tx:#ece9f3;--mu:#9a96a8;--ac:#b794f4;--ac2:#33284a;--bd:#34303f;--er:#fc8181}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px system-ui,sans-serif;display:flex;min-height:100vh}
+#app{display:flex;width:100%}
+nav{width:200px;background:var(--card);border-right:1px solid var(--bd);padding:14px 8px;flex-shrink:0}
+nav h1{font-size:14px;margin:0 8px 12px;color:var(--ac)}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--tx);padding:9px 10px;border-radius:8px;font-size:14px;cursor:pointer}
+nav button.on{background:var(--ac2);color:var(--ac);font-weight:600}
+main{flex:1;padding:16px;min-width:0}
+.tt{font-size:16px;margin:0 0 2px;color:var(--ac)}h2{margin:10px 0 12px;font-size:19px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}.g .c{margin:0}
+.n{display:block;font-size:24px;color:var(--ac)}.mu{color:var(--mu);font-size:13px}
+.w{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}th{color:var(--mu);font-size:12px}
+input,select,textarea{font:inherit;padding:7px 9px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);margin:2px;max-width:100%}
+.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit}.s{background:var(--ac2);color:var(--ac)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:4px}.c .row{margin-top:6px}
+.ex{background:var(--er);color:#fff;border-radius:6px;padding:2px 7px;font-size:12px}
+.ph{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.lg{max-width:340px;margin:12vh auto;padding:0 16px;width:100%}.lg input{display:block;width:100%;margin:8px 0}.lg h1{font-size:20px;color:var(--ac);margin:0}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#1f2430;color:#fff;padding:10px 16px;border-radius:10px;display:none;max-width:90%;z-index:9;font-size:14px}
+@media(max-width:700px){#app{flex-direction:column}nav{width:100%;display:flex;overflow-x:auto;border:0;border-bottom:1px solid var(--bd);padding:6px;gap:4px;position:sticky;top:0;z-index:5}nav h1{display:none}nav button{width:auto;white-space:nowrap}main{padding:12px}}
+:root{--bg:#f1f4f2;--card:#fff;--tx:#17201c;--mu:#5e6e66;--ac:#1c4a3c;--ac2:#e3ede7;--bd:#d9e1dc;--er:#b3412f;--gold:#b8892b;--gold2:#e3c46f;--btn:#1c4a3c;--nav:#123127;--navtx:#b9cdc3}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1512;--card:#141f1a;--tx:#e6eee9;--mu:#8da399;--ac:#7fc4a6;--ac2:#1c2d26;--bd:#24352d;--er:#ef8a77;--gold:#e3c46f;--btn:#2f7a61;--nav:#09100d;--navtx:#9bb5a9}}
+body{font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:clamp(14px,.35vw + 13px,16px);line-height:1.45;-webkit-font-smoothing:antialiased}
+h2,.tt,.n,nav h1,.lg h1{font-family:"Source Serif 4",Georgia,serif}
+nav{width:clamp(210px,17vw,250px);background:var(--nav);border:0;padding:16px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto}
+nav h1{display:flex;align-items:center;gap:10px;margin:2px 6px 18px;font-size:15px;font-weight:600;line-height:1.25;color:#fff}
+nav h1::before{content:"";flex:none;width:38px;height:38px;border-radius:10px;border:1px solid rgba(227,196,111,.5);background:linear-gradient(#e3c46f,#e3c46f) center/3px 20px no-repeat,linear-gradient(#e3c46f,#e3c46f) center 12px/14px 3px no-repeat}
+nav button{display:flex;align-items:center;gap:10px;color:var(--navtx);padding:10px 12px;border-radius:8px;font-weight:500}
+nav button i{font-style:normal;width:22px;text-align:center;filter:grayscale(1) brightness(1.7);opacity:.9}
+nav button:hover{background:rgba(255,255,255,.06)}
+nav button.on{background:rgba(227,196,111,.12);color:#fff;box-shadow:inset 3px 0 0 var(--gold2)}
+nav button:last-child{margin-top:auto}
+main{padding:clamp(16px,2.6vw,36px);max-width:1320px;margin:0 auto}
+.tt{font-size:clamp(20px,2.4vw,27px);font-weight:600;color:var(--tx);line-height:1.2}
+h2{font-size:clamp(17px,1.6vw,20px);font-weight:600;margin:24px 0 12px}
+.c{border-radius:10px;box-shadow:none;padding:clamp(12px,1.5vw,18px)}
+.g{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:14px 10px;margin:18px 0}
+.g .c{background:transparent;border:0;border-left:3px solid var(--gold);border-radius:0;padding:2px 14px;font-size:13px;color:var(--mu)}
+.n{font-size:clamp(26px,3vw,34px);font-weight:600;color:var(--tx);line-height:1.1}
+th{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:600;color:var(--mu)}td,th{padding:9px 10px}
+input,select,textarea{border-radius:8px;padding:9px 11px;min-height:38px}
+input:focus-visible,select:focus-visible,.b:focus-visible,nav button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.b{background:var(--btn);color:#fff;border-radius:8px;padding:9px 16px;font-weight:600;min-height:38px}.b:active{transform:translateY(1px)}
+.s{background:var(--ac2);color:var(--ac)}
+.ex{background:var(--er);color:var(--card);border-radius:999px;font-weight:600}
+.ph{border:2px solid var(--gold)}
+body:has(.lg){background:linear-gradient(160deg,#1c4a3c,#0d241c)}
+.lg{background:var(--card);border-radius:14px;padding:30px 26px;margin:9vh auto;width:calc(100% - 32px);max-width:400px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.lg::before{content:"";display:block;width:46px;height:46px;border-radius:12px;margin-bottom:16px;background:linear-gradient(#e3c46f,#e3c46f) center/3px 24px no-repeat,linear-gradient(#e3c46f,#e3c46f) center 14px/16px 3px no-repeat,#1c4a3c}
+.lg h1{font-size:23px;font-weight:600;color:var(--tx)}
+@media(max-width:1000px){nav{width:72px;padding:14px 8px;align-items:center}nav h1{font-size:0;margin:2px 0 14px}nav button span{display:none}nav button{justify-content:center;padding:12px}nav button i{font-size:19px;width:auto}}
+@media(max-width:700px){#app{flex-direction:column}nav{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;flex-direction:row;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));gap:2px;z-index:20;box-shadow:0 -6px 24px rgba(0,0,0,.25)}nav h1{display:none}nav button{flex:0 0 auto;flex-direction:column;gap:2px;padding:6px 10px;font-size:10.5px;min-width:64px}nav button span{display:block}nav button i{font-size:18px}nav button.on{box-shadow:inset 0 3px 0 var(--gold2)}nav button:last-child{margin-top:0}main{padding-bottom:96px}#msg{bottom:calc(88px + env(safe-area-inset-bottom,0px))}.c .row>input:not([type=checkbox]),.c .row>select,.c .row .b{flex:1 1 100%}}
+@media(pointer:coarse){input,select,.b,nav button{min-height:44px}}
+@media print{nav,.row,#msg{display:none}main{padding:0;max-width:none}}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="msg"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.js"></script>
+<script>
+const KEY="sgc";
+let D={users:[],centros:[],coords:[],turmas:[],cts:[],cz:[],pc:{},pt:{},nt:{},min:10};
+
+const sv=()=>{};
+let me=null,V="ini",REC=false;
+const SB_URL="https://ojtmdekgohnbjjgxrdfi.supabase.co",SB_KEY="sb_publishable_FkncTmk8Ui4jC4PHonrSvA_fwkikSvK";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const TB={centros:"centros",coords:"coordenadores",turmas:"turmas",cts:"catequistas",cz:"catequizandos"};
+const PL={admin:"Administrador",paroco:"Pároco/Supervisor",coordenador:"Coordenador",catequista:"Catequista"},RM={admin:"admin",paroco:"paroco",coordenador:"coord",catequista:"cat"};
+async function load(){const R=await Promise.all(["centros","turmas","coordenadores","catequistas","catequizandos","presencas_catequizandos","presencas_catequistas","notas","historico","config","perfis"].map(t=>sb.from(t).select("*").limit(5000)));const bad=R.find(r=>r.error);if(bad)return msg(bad.error.message);const [c,t,co,ct,cz,pc,pt,nt,hi,cf,pf]=R.map(r=>r.data);
+D.centros=c;D.turmas=t.map(x=>({id:x.id,nome:x.nome,centro:x.centro_id}));D.coords=co.map(x=>({id:x.id,nome:x.nome,centro:x.centro_id,foto:x.foto}));D.cts=ct.map(x=>({id:x.id,nome:x.nome,turma:x.turma_id,foto:x.foto}));
+const h={};hi.forEach(x=>(h[x.catequizando_id]=h[x.catequizando_id]||[]).push({t:x.turma_nome,m:+x.media,r:x.resultado}));
+D.cz=cz.map(x=>({id:x.id,cod:x.codigo,nome:x.nome,enc:x.encarregado,centro:x.centro_id,turma:x.turma_id,bat:x.baptizado?"S":"N",com:x.comunhao?"S":"N",foto:x.foto,sit:x.situacao,hist:h[x.id]||[]}));
+D.pc={};pc.forEach(x=>{(D.pc[x.data]=D.pc[x.data]||{})[x.catequizando_id]=x.estado});
+D.pt={};pt.forEach(x=>{(D.pt[x.data]=D.pt[x.data]||{})[x.catequista_id]={e:x.estado,h:(x.hora_chegada||"").slice(0,5)}});
+D.nt={};nt.forEach(x=>{(D.nt[x.catequizando_id]=D.nt[x.catequizando_id]||[]).push({p:x.prova,v:+x.valor})});
+D.min=cf[0]?+cf[0].nota_minima:10;D.users=pf}
+async function setMe(u){const r=await sb.from("perfis").select("*").eq("id",u.id).single();if(r.error||!r.data){me=null;return msg("Conta sem perfil. Contacte o Administrador.")}const p=r.data;me={id:p.id,nome:p.nome||u.email,role:RM[p.papel],centro:p.centro_id,turma:p.turma_id};await load()}
+async function boot(){sb.auth.onAuthStateChange(ev=>{if(ev=="PASSWORD_RECOVERY"){REC=true;newPass()}});const s=(await sb.auth.getSession()).data.session;if(s&&!REC)await setMe(s.user);if(!REC)draw()}
+async function run(q,o){const r=await q;if(r.error)msg(r.error.message);if(!o||r.error)await load();draw()}
+const $=id=>document.getElementById(id),uid=()=>Date.now()+Math.floor(Math.random()*1000);
+function msg(t){const m=$("msg");m.textContent=t;m.style.display="block";clearTimeout(msg.t);msg.t=setTimeout(()=>m.style.display="none",4500)}
+
+function cod(){let c;do{c=String(1000+Math.floor(Math.random()*9000))}while(D.cz.some(z=>z.cod==c));return c}
+D.cz.forEach(z=>{if(!z.cod)z.cod=cod()});
+const ROL={admin:"Administrador",paroco:"Pároco/Supervisor",coord:"Coordenador",cat:"Catequista"},RES=["Em avaliação","Aprovado","Não aprovado"];
+const nm=(l,id)=>(l.find(x=>x.id==id)||{}).nome||"—";
+const opt=(l,s)=>l.map(x=>`<option value="${x.id}"${x.id==s?" selected":""}>${x.nome}</option>`).join("");
+const tl=t=>`${t.nome} (${nm(D.centros,t.centro)})`;
+const optT=(l,s)=>l.map(t=>`<option value="${t.id}"${t.id==s?" selected":""}>${tl(t)}</option>`).join("");
+const ADM=()=>me.role=="admin",ED=()=>me.role=="admin"||me.role=="coord",SUP=()=>me.role!="cat",AL=()=>me.role=="admin"||me.role=="paroco";
+const cidU=()=>me.role=="cat"?(D.turmas.find(t=>t.id==me.turma)||{}).centro:me.centro;
+const vC=()=>AL()?D.centros:D.centros.filter(c=>c.id==cidU());
+const vT=()=>me.role=="cat"?D.turmas.filter(t=>t.id==me.turma):AL()?D.turmas:D.turmas.filter(t=>t.centro==me.centro);
+const vZ=()=>me.role=="cat"?D.cz.filter(z=>z.turma==me.turma):AL()?D.cz:D.cz.filter(z=>z.centro==me.centro);
+const vK=()=>{const ts=vT().map(t=>t.id);return D.cts.filter(k=>ts.includes(k.turma))};
+const nF=z=>Object.values(D.pc).filter(d=>d[z.id]=="F").length;
+const exc=z=>z.sit=="excluido"||(z.sit!="reativado"&&nF(z)>=4);
+const ORD=["Pré-ano","1.º Ano","2.º Ano","Preparação para a Crisma"],MIN=()=>+D.min||10,nts=z=>(D.nt&&D.nt[z.id])||[];
+const med=z=>{const n=nts(z);return n.length?n.reduce((a,x)=>a+x.v,0)/n.length:null};
+const res=z=>{if(exc(z))return"Excluído";const m=med(z);return m==null?"Em avaliação":m>=MIN()?"Aprovado":"Reprovado"};
+const prox=z=>{const t=D.turmas.find(x=>x.id==z.turma),i=t?ORD.indexOf(t.nome):-1;return i<0?"—":i==ORD.length-1?"Conclui o ciclo":ORD[i+1]};
+function kst(k){let F=0,P=0,A=0,r=[];for(const d of Object.keys(D.pt).sort()){const x=D.pt[d][k.id];if(!x)continue;r.push(x.e);if(x.e=="F")F++;if(x.e=="P")P++;if(x.e=="A")A++}return{F,P,A,c2:r.length>1&&r.slice(-2).every(e=>e=="F")}}
+function rph(){return new Promise(r=>{const f=$("ph")&&$("ph").files[0];if(!f)return r("");const i=new Image;i.onload=()=>{const c=document.createElement("canvas"),s=Math.min(1,100/Math.max(i.width,i.height));c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.6))};i.onerror=()=>r("");i.src=URL.createObjectURL(f)})}
+const im=x=>x.foto?`<img src="${x.foto}" class="ph">`:"";
+const dl=(l,x)=>ED()&&(l!="centros"&&l!="coords"||ADM())?`<button class="b s" onclick="del('${l}',${x.id})">×</button>`:"";
+function del(l,id){run(sb.from(TB[l]).delete().eq("id",id))}
+function login(){$("app").innerHTML=`<div class="lg"><h1>SGC - SÃO JOSÉ KIZANGA</h1><p class="mu">Sistema de Gestão da Catequese</p><input id="lu" type="email" placeholder="Email" autocomplete="username"><input id="lp" type="password" placeholder="Senha" autocomplete="current-password"><button class="b" onclick="entrar()">Entrar</button><p><button class="b s" onclick="esqueci()">Esqueci a senha</button></p></div>`}
+async function entrar(){const r=await sb.auth.signInWithPassword({email:$("lu").value.trim(),password:$("lp").value});if(r.error)return msg("Email ou senha inválidos.");await setMe(r.data.user);V="ini";draw()}
+async function esqueci(){const e=$("lu").value.trim();if(!e)return msg("Escreva o seu email e toque outra vez.");const r=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.href.split("#")[0]});msg(r.error?r.error.message:"Se o email existir, enviámos um link para criar uma nova senha.")}
+async function logout(){await sb.auth.signOut();me=null;login()}
+function newPass(){$("app").innerHTML=`<div class="lg"><h1>Nova senha</h1><input id="np1" type="password" placeholder="Nova senha (mín. 6)"><button class="b" onclick="setPass()">Guardar</button></div>`}
+async function setPass(){const p=$("np1").value;if(p.length<6)return msg("Mínimo 6 caracteres.");const r=await sb.auth.updateUser({password:p});if(r.error)return msg(r.error.message);REC=false;history.replaceState(null,"",location.pathname);const s=(await sb.auth.getSession()).data.session;if(s)await setMe(s.user);draw();msg("Senha alterada.")}
+
+
+
+
+const MN={ini:"🏠 Início",ce:"🏫 Centros",co:"🧑‍💼 Coordenadores",tu:"📚 Turmas",ct:"👨‍🏫 Catequistas",cz:"👥 Catequizandos",pr:"📅 Presenças",nt:"📝 Notas e pauta",ge:"📈 Gestão",re:"📊 Relatórios",us:"⚙️ Utilizadores"};
+function draw(){if(!me)return login();const ks=Object.keys(MN).filter(k=>k!="us"||ADM());$("app").innerHTML=`<nav><h1>SGC<br>São José Kizanga</h1>${ks.map(k=>`<button class="${V==k?"on":""}" onclick="V='${k}';draw()">${((m)=>`<i>${m[0]}</i><span>${m.slice(1).join(" ")}</span>`)(MN[k].split(" "))}</button>`).join("")}<button onclick="logout()"><i>🚪</i><span>Sair</span></button></nav><main><div class="tt">SGC - SÃO JOSÉ KIZANGA</div><div class="mu">${me.nome} · ${ROL[me.role]}</div>${VW[V]()}</main>`;sv()}
+const VW={
+ini(){const k=vK(),z=vZ(),av=[];k.forEach(x=>{const s=kst(x);if(s.c2)av.push(`⚠️ ${x.nome}: 2 faltas consecutivas. Aviso ao catequista, coordenador e administrador.`);else if(s.F>=3)av.push(`⚠️ ${x.nome}: ${s.F} faltas no total.`)});
+return `<h2>Início</h2>${(me.role=="cat"&&!me.turma)||(me.role=="coord"&&!me.centro)?'<div class="c">A sua conta ainda não tem centro ou turma atribuída. Peça ao Administrador.</div>':""}<div class="g">${[["Centros",vC().length],["Coordenadores",D.coords.filter(c=>vC().some(x=>x.id==c.centro)).length],["Catequistas",k.length],["Turmas",vT().length],["Catequizandos",z.length],["Excluídos",z.filter(exc).length]].map(a=>`<div class="c"><b class="n">${a[1]}</b>${a[0]}</div>`).join("")}</div><div class="c"><b>Avisos</b>${av.length?av.map(a=>`<div class="mu" style="margin-top:6px">${a}</div>`).join(""):'<div class="mu">Sem avisos.</div>'}</div>`},
+ce(){return `<h2>Centros</h2>${ADM()?`<div class="c"><div class="row"><input id="n" placeholder="Nome do centro"><input id="ph" type="file" accept="image/*"><button class="b" onclick="addCe()">Adicionar</button></div></div>`:""}<div class="c w"><table><tr><th></th><th>Centro</th><th>Coordenadores</th><th></th></tr>${vC().map(c=>`<tr><td>${im(c)}</td><td>${c.nome}</td><td>${D.coords.filter(x=>x.centro==c.id).length}/2</td><td>${dl("centros",c)}</td></tr>`).join("")}</table></div>`},
+co(){return `<h2>Coordenadores</h2>${ADM()?`<div class="c"><div class="row"><input id="n" placeholder="Nome"><select id="cc">${opt(D.centros)}</select><input id="ph" type="file" accept="image/*"><button class="b" onclick="addCo()">Adicionar</button></div></div>`:""}<div class="c w"><table><tr><th></th><th>Nome</th><th>Centro</th><th></th></tr>${D.coords.filter(c=>vC().some(x=>x.id==c.centro)).map(c=>`<tr><td>${im(c)}</td><td>${c.nome}</td><td>${nm(D.centros,c.centro)}</td><td>${dl("coords",c)}</td></tr>`).join("")}</table></div>`},
+tu(){return `<h2>Turmas</h2>${ED()?`<div class="c"><div class="row"><input id="n" list="an" placeholder="Turma / ano"><datalist id="an"><option>Pré-ano</option><option>1.º Ano</option><option>2.º Ano</option><option>Preparação para a Crisma</option></datalist><select id="cc">${opt(vC())}</select><button class="b" onclick="addTu()">Adicionar</button></div></div>`:""}<div class="c w"><table><tr><th>Turma</th><th>Centro</th><th>Catequistas</th><th>Catequizandos</th><th></th></tr>${vT().map(t=>`<tr><td>${t.nome}</td><td>${nm(D.centros,t.centro)}</td><td>${D.cts.filter(k=>k.turma==t.id).length}/3</td><td>${D.cz.filter(z=>z.turma==t.id).length}</td><td>${dl("turmas",t)}</td></tr>`).join("")}</table></div>`},
+ct(){return `<h2>Catequistas</h2>${ED()?`<div class="c"><div class="row"><input id="n" placeholder="Nome"><select id="tu">${optT(vT())}</select><input id="ph" type="file" accept="image/*"><button class="b" onclick="addCt()">Adicionar</button></div></div>`:""}<div class="c w"><table><tr><th></th><th>Nome</th><th>Turma</th><th>Presenças</th><th>Faltas</th><th>Atrasos</th><th></th></tr>${vK().map(k=>{const s=kst(k);return `<tr><td>${im(k)}</td><td>${k.nome}</td><td>${nm(D.turmas,k.turma)}</td><td>${s.P}</td><td>${s.F}</td><td>${s.A}</td><td>${dl("cts",k)}</td></tr>`}).join("")}</table></div>`},
+cz(){const q=(window.Q||"").toLowerCase(),l=vZ().filter(z=>z.nome.toLowerCase().includes(q)||z.cod==q);
+const yn=p=>`<select id="${p[0]}"><option value="">${p[1]}</option><option value="S">Sim</option><option value="N">Não</option></select>`;
+return `<h2>Catequizandos</h2>${ED()?`<div class="c"><b>Novo cadastro</b><div class="row"><input id="n" placeholder="Nome"><input id="en" placeholder="Encarregado"><select id="tu">${optT(vT())}</select>${yn(["ba","Já é baptizado?"])}${yn(["cm","Primeira Comunhão?"])}<input id="ph" type="file" accept="image/*"><label class="mu"><input type="checkbox" id="au"> Encarregado autoriza a foto</label><button class="b" onclick="addCz()">Adicionar</button></div></div>`:""}<div class="row"><input placeholder="Pesquisar por nome ou código" value="${window.Q||""}" onchange="window.Q=this.value;draw()"></div><div class="c w"><table><tr><th></th><th>Cód.</th><th>Nome</th><th>Turma</th><th>Bat./Com.</th><th>Faltas</th><th>Situação</th><th>Resultado</th><th></th></tr>${l.map(z=>`<tr><td>${im(z)}</td><td>${z.cod}</td><td>${z.nome}</td><td>${nm(D.turmas,z.turma)} · ${nm(D.centros,z.centro)}</td><td>${z.bat=="S"?"✓":"✗"}/${z.com=="S"?"✓":"✗"}</td><td>${nF(z)}/4</td><td>${exc(z)?'<span class="ex">Excluído</span>':"Activo"} ${SUP()?`<select onchange="setSit(${z.id},this.value)">${[["auto","Automático"],["reativado","Reativar"],["excluido","Excluir"]].map(o=>`<option value="${o[0]}"${(z.sit||"auto")==o[0]?" selected":""}>${o[1]}</option>`).join("")}</select>`:""}</td><td>${res(z)}</td><td>${dl("cz",z)}</td></tr>`).join("")}</table></div>`},
+pr(){const d=window.PD||(window.PD=new Date().toISOString().slice(0,10)),tt=vT(),t=window.PT&&tt.some(x=>x.id==window.PT)?+window.PT:(tt[0]||{}).id;window.PT=t;
+const zs=vZ().filter(z=>z.turma==t),ks=vK().filter(k=>k.turma==t),dis=me.role=="paroco"?"disabled":"",P=D.pc[d]||{},T=D.pt[d]||{};
+const so=(l,v)=>l.map(o=>`<option value="${o[0]}"${v==o[0]?" selected":""}>${o[1]}</option>`).join("");
+return `<h2>Presenças</h2><div class="row"><input type="date" value="${d}" onchange="window.PD=this.value;draw()"><select onchange="window.PT=this.value;draw()">${optT(tt,t)}</select></div><div class="c w"><b>Catequizandos</b><table>${zs.map(z=>`<tr><td>${z.nome}</td><td><select ${dis} onchange="setPc('${d}',${z.id},this.value)">${so([["","—"],["P","Presente"],["F","Falta"],["J","Justificado"]],P[z.id])}</select></td></tr>`).join("")}</table></div>${ED()?`<div class="c w"><b>Catequistas</b><table>${ks.map(k=>{const x=T[k.id]||{};return `<tr><td>${k.nome}</td><td><select onchange="setPt('${d}',${k.id},this.value,'')">${so([["","—"],["P","Presente"],["A","Atraso"],["F","Falta"],["J","Falta justificada"]],x.e)}</select>${x.e=="A"?`<input type="time" value="${x.h||""}" onchange="setPt('${d}',${k.id},'A',this.value)">`:""}</td></tr>`}).join("")}</table></div>`:""}`},
+re(){const z=vZ(),c=f=>z.filter(f).length;return `<h2>Relatórios</h2><div class="c"><b>Totais</b><div class="mu">Centros: ${vC().length} · Coordenadores: ${D.coords.filter(x=>vC().some(y=>y.id==x.centro)).length} · Catequistas: ${vK().length} · Turmas: ${vT().length} · Catequizandos: ${z.length}</div><div class="mu" style="margin-top:6px">Aprovados: ${c(x=>res(x)=="Aprovado")} · Reprovados: ${c(x=>res(x)=="Reprovado")} · Baptizados: ${c(x=>x.bat=="S")} · Primeira Comunhão: ${c(x=>x.com=="S")}</div></div><div class="c w"><b>Faltas e atrasos dos catequistas</b><table><tr><th>Nome</th><th>Faltas</th><th>Atrasos</th></tr>${vK().map(k=>{const s=kst(k);return `<tr><td>${k.nome}</td><td>${s.F}</td><td>${s.A}</td></tr>`}).join("")}</table></div><div class="c"><b>Excluídos por ausências</b>${z.filter(exc).map(x=>`<div class="mu">${x.cod} · ${x.nome} (${nF(x)}/4)</div>`).join("")||'<div class="mu">Nenhum.</div>'}</div><div class="c"><button class="b s" onclick="csv()">Mostrar lista em CSV (copiar para o Excel)</button><textarea id="cv" readonly style="width:100%;height:120px;display:none;margin-top:8px"></textarea><p class="mu">Para PDF, use Exportar → PDF da página.</p></div>`},
+us(){return `<h2>Utilizadores</h2><div class="c"><b>Criar conta</b><div class="row"><input id="uu" type="email" placeholder="Email"><input id="un" placeholder="Nome"><input id="up" type="password" placeholder="Senha (mín. 6)"><select id="ur" onchange="urf()">${Object.keys(PL).map(r=>`<option value="${r}">${PL[r]}</option>`).join("")}</select><select id="ua" style="display:none"></select><button class="b" onclick="addU()">Criar conta</button></div></div><div class="c w"><table><tr><th>Utilizador</th><th>Perfil</th><th>Centro / turma</th></tr>${D.users.map(u=>`<tr><td>${u.nome||""}</td><td><select onchange="setPf('${u.id}','papel',this.value)">${Object.keys(PL).map(r=>`<option value="${r}"${u.papel==r?" selected":""}>${PL[r]}</option>`).join("")}</select></td><td>${u.papel=="coordenador"?`<select onchange="setPf('${u.id}','centro_id',this.value)"><option value="">—</option>${opt(D.centros,u.centro_id)}</select>`:u.papel=="catequista"?`<select onchange="setPf('${u.id}','turma_id',this.value)"><option value="">—</option>${optT(D.turmas,u.turma_id)}</select>`:"—"}</td></tr>`).join("")}</table></div>`},
+ge(){const g=window.GT||"est",tb=[["est","Estatísticas"],["map","Mapa de turmas"],["evo","Evolução do catequizando"]];return `<h2>Gestão</h2><div class="row">${tb.map(t=>`<button class="b ${g==t[0]?"":"s"}" onclick="window.GT='${t[0]}';draw()">${t[1]}</button>`).join("")}</div>${GV[g]()}`},
+nt(){const tt=vT(),t=window.NT&&tt.some(x=>x.id==window.NT)?+window.NT:(tt[0]||{}).id;window.NT=t;const p=window.NP||"1.ª Prova",zs=vZ().filter(z=>z.turma==t),pv=[...new Set(zs.flatMap(z=>nts(z).map(x=>x.p)))],ro=me.role=="paroco";
+return `<h2>Notas e pauta</h2><div class="row"><select onchange="window.NT=this.value;draw()">${optT(tt,t)}</select><input list="pv" value="${p}" onchange="np(this.value)" placeholder="Prova"><datalist id="pv"><option>1.ª Prova</option><option>2.ª Prova</option><option>3.ª Prova</option><option>Prova final</option></datalist>${ADM()?`<label class="mu">Nota mínima <input type="number" style="width:70px" value="${MIN()}" onchange="setMin(this.value)"></label>`:""}</div><div class="c w"><b>Lançar notas: ${p}</b> <span class="mu">(0 a 20)</span><table>${zs.map(z=>`<tr><td>${z.nome}</td><td><input type="number" min="0" max="20" step="0.5" style="width:80px" ${ro?"disabled":""} value="${(nts(z).find(x=>x.p==p)||{}).v??""}" onchange="setNt(${z.id},'${p}',this.value)"></td></tr>`).join("")}</table></div><div class="c w"><b>Pauta</b><table><tr><th>Nome</th>${pv.map(x=>`<th>${x}</th>`).join("")}<th>Média</th><th>Resultado</th><th>Próxima fase</th></tr>${zs.map(z=>{const m=med(z),r=res(z);return `<tr><td>${z.nome}</td>${pv.map(x=>`<td>${(nts(z).find(y=>y.p==x)||{}).v??"—"}</td>`).join("")}<td>${m==null?"—":m.toFixed(1)}</td><td><b>${r}</b></td><td>${r=="Aprovado"?prox(z):r=="Reprovado"?"Repete a turma":"—"}</td></tr>`}).join("")}</table><p class="mu">Aprovado com média a partir de ${MIN()}.</p>${ED()?`<button class="b" onclick="promo(${t})">Promover aprovados à próxima fase</button>`:""}</div>`}
+};
+const GV={
+est(){const z=vZ(),n=z.length,cnt=r=>z.filter(x=>res(x)==r).length,bar=(l,v)=>`<div class="mu" style="margin-top:8px">${l}: ${v}</div><div style="height:10px;background:var(--ac2);border-radius:6px"><i style="display:block;height:100%;width:${n?Math.round(v*100/n):0}%;background:var(--gold);border-radius:6px"></i></div>`;let p=0,f=0;for(const d of Object.values(D.pc))for(const k in d){if(z.some(x=>x.id==k)){if(d[k]=="P")p++;if(d[k]=="F")f++}}
+return `<div class="g">${[["Catequizandos",n],["Aprovados",cnt("Aprovado")],["Reprovados",cnt("Reprovado")],["Assiduidade",p+f?Math.round(p*100/(p+f))+"%":"—"],["Excluídos",cnt("Excluído")]].map(a=>`<div class="c"><b class="n">${a[1]}</b>${a[0]}</div>`).join("")}</div><div class="c"><b>Catequizandos por turma</b>${vT().map(t=>bar(tl(t),z.filter(x=>x.turma==t.id).length)).join("")}</div><div class="c"><b>Resultados</b>${["Aprovado","Reprovado","Em avaliação","Excluído"].map(r=>bar(r,cnt(r))).join("")}</div>`},
+map(){return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px">${vT().map(t=>{const z=D.cz.filter(x=>x.turma==t.id),k=D.cts.filter(x=>x.turma==t.id),ms=z.map(med).filter(m=>m!=null),m=ms.length?(ms.reduce((a,b)=>a+b,0)/ms.length).toFixed(1):"—";return `<div class="c"><b>${t.nome}</b><div class="mu">${nm(D.centros,t.centro)}</div><div style="margin-top:8px">${z.length} catequizandos · média ${m}</div><div class="mu">Catequistas (${k.length}/3): ${k.map(x=>x.nome).join(", ")||"—"}</div><div class="mu">Aprovados: ${z.filter(x=>res(x)=="Aprovado").length} · Reprovados: ${z.filter(x=>res(x)=="Reprovado").length}</div></div>`}).join("")}</div>`},
+evo(){const l=vZ(),id=window.EV&&l.some(x=>x.id==window.EV)?+window.EV:(l[0]||{}).id,z=l.find(x=>x.id==id);if(!z)return '<div class="c mu">Sem catequizandos.</div>';const n=nts(z),h=z.hist||[],m=med(z);
+return `<div class="row"><select onchange="window.EV=this.value;draw()">${l.map(x=>`<option value="${x.id}"${x.id==id?" selected":""}>${x.cod} · ${x.nome}</option>`).join("")}</select></div><div class="c"><b>${z.nome}</b> <span class="mu">Cód. ${z.cod} · ${nm(D.turmas,z.turma)}</span><div class="mu">Baptizado: ${z.bat=="S"?"sim":"não"} · Primeira Comunhão: ${z.com=="S"?"sim":"não"} · Faltas: ${nF(z)}/4</div><div style="margin-top:6px">Situação actual: <b>${res(z)}</b>${m==null?"":` · média ${m.toFixed(1)}`}</div></div><div class="c"><b>Notas desta fase</b>${n.length?n.map(x=>`<div class="mu" style="margin-top:8px">${x.p}: ${x.v}</div><div style="height:10px;background:var(--ac2);border-radius:6px"><i style="display:block;height:100%;width:${x.v*5}%;background:var(--gold);border-radius:6px"></i></div>`).join(""):'<div class="mu">Ainda sem notas.</div>'}</div><div class="c"><b>Percurso</b>${h.length?h.map(x=>`<div class="mu">${x.t}: média ${x.m} · ${x.r}</div>`).join(""):'<div class="mu">Ainda sem fases concluídas.</div>'}</div>`}
+};
+function np(v){window.NP=v.replace(/[<>'"&]/g,"");draw()}
+function setNt(id,p,v){v=parseFloat(v);if(!isNaN(v)&&(v<0||v>20))return msg("A nota deve estar entre 0 e 20.");D.nt[id]=(D.nt[id]||[]).filter(x=>x.p!=p);const T=sb.from("notas");if(isNaN(v))return run(T.delete().eq("catequizando_id",id).eq("prova",p),1);D.nt[id].push({p,v});run(T.upsert({catequizando_id:id,prova:p,valor:v},{onConflict:"catequizando_id,prova"}),1)}
+async function promo(t){const r=await sb.rpc("promover_turma",{p_turma:t});msg(r.error?r.error.message:r.data);await load();draw()}
+async function addCe(){const n=$("n").value.trim();if(!n)return msg("Indique o nome do centro.");run(sb.from("centros").insert({nome:n,foto:(await rph())||null}))}
+async function addCo(){const n=$("n").value.trim(),c=+$("cc").value;if(!n||!c)return msg("Indique nome e centro.");run(sb.from("coordenadores").insert({nome:n,centro_id:c,foto:(await rph())||null}))}
+function addTu(){const n=$("n").value.trim(),c=+$("cc").value;if(!n||!c)return msg("Indique turma e centro.");run(sb.from("turmas").insert({nome:n,centro_id:c}))}
+async function addCt(){const n=$("n").value.trim(),t=+$("tu").value;if(!n||!t)return msg("Indique nome e turma.");run(sb.from("catequistas").insert({nome:n,turma_id:t,foto:(await rph())||null}))}
+async function addCz(){const n=$("n").value.trim(),t=+$("tu").value,b=$("ba").value,m=$("cm").value;if(!n||!t)return msg("Indique nome e turma.");if(!b||!m)return msg("Responda: já é baptizado? Já recebeu a Primeira Comunhão?");if(m=="S"&&b=="N")return msg("Quem já fez a Primeira Comunhão tem de ser baptizado.");const f=await rph();if(f&&!$("au").checked)return msg("Fotografia de menor só com autorização do encarregado.");run(sb.from("catequizandos").insert({nome:n,encarregado:$("en").value,turma_id:t,baptizado:b=="S",comunhao:m=="S",foto:f||null,autorizacao_foto:!!f}))}
+function urf(){const r=$("ur").value,s=$("ua");s.style.display=r=="coordenador"||r=="catequista"?"":"none";s.innerHTML=r=="coordenador"?opt(D.centros):r=="catequista"?optT(D.turmas):""}
+async function addU(){const e=$("uu").value.trim(),pw=$("up").value,r=$("ur").value,a=+$("ua").value||null;if(!e||pw.length<6)return msg("Indique email e senha (mín. 6).");if((r=="coordenador"||r=="catequista")&&!a)return msg("Escolha o centro ou a turma.");const s2=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}}),x=await s2.auth.signUp({email:e,password:pw});if(x.error)return msg(x.error.message);const id=x.data.user&&x.data.user.id;if(!id)return msg("Conta não criada.");await run(sb.from("perfis").update({nome:$("un").value.trim()||e,papel:r,centro_id:r=="coordenador"?a:null,turma_id:r=="catequista"?a:null}).eq("id",id));msg("Conta criada.")}
+function setPf(id,k,v){run(sb.from("perfis").update({[k]:v||null}).eq("id",id))}
+function setMin(v){run(sb.from("config").update({nota_minima:+v}).eq("id",1))}
+function setSit(id,v){if(!SUP())return;run(sb.from("catequizandos").update({situacao:v}).eq("id",id))}
+
+function setPc(d,id,v){D.pc[d]=D.pc[d]||{};if(v)D.pc[d][id]=v;else delete D.pc[d][id];const T=sb.from("presencas_catequizandos");run(v?T.upsert({catequizando_id:id,data:d,estado:v},{onConflict:"catequizando_id,data"}):T.delete().eq("catequizando_id",id).eq("data",d),1)}
+function setPt(d,id,e,h){D.pt[d]=D.pt[d]||{};if(e)D.pt[d][id]={e,h};else delete D.pt[d][id];const T=sb.from("presencas_catequistas");run(e?T.upsert({catequista_id:id,data:d,estado:e,hora_chegada:(e=="A"&&h)?h:null},{onConflict:"catequista_id,data"}):T.delete().eq("catequista_id",id).eq("data",d),1)}
+function csv(){const t=[["Cód","Nome","Encarregado","Centro","Turma","Baptizado","Comunhão","Resultado","Situação"],...vZ().map(z=>[z.cod,z.nome,z.enc||"",nm(D.centros,z.centro),nm(D.turmas,z.turma),z.bat,z.com,res(z),exc(z)?"Excluído":"Activo"])].map(r=>r.join(";")).join("\n"),a=$("cv");a.value=t;a.style.display="block";a.select()}
+boot();
+</script>
+</body>
+</html>
